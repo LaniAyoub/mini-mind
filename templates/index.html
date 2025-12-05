@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniMind AI - Educational Chatbot</title>
+    <meta name="description" content="Learn about AI through interactive conversations with MiniMind, an educational chatbot for the AI4GOOD initiative">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <span class="brain-icon">🧠</span>
+                <h1>MiniMind AI</h1>
+                <span class="tagline">Educational AI Prototype</span>
+            </div>
+            <div class="ai4good-badge">
+                <span class="badge">AI4GOOD Challenge</span>
+            </div>
+        </header>
+
+        <!-- Educational Info Panel -->
+        <div class="info-panel">
+            <div class="info-header">
+                <span class="info-icon">💡</span>
+                <h3>How This AI Works</h3>
+                <button class="toggle-info" onclick="toggleInfo()">Show Details</button>
+            </div>
+            <div class="info-content" id="infoContent">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h4>🔍 Pattern Recognition</h4>
+                        <p>I analyze your messages for keywords and patterns to understand what you're asking about.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📊 Confidence Scoring</h4>
+                        <p>Each response has a confidence score showing how sure I am about my interpretation.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>🎯 Educational Transparency</h4>
+                        <p>I explain my decision-making process so you can learn how AI systems work.</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>📚 Knowledge Base</h4>
+                        <p>I use organized response templates covering AI, programming, and technology concepts.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Interface -->
+        <div class="chat-container">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <div class="ai-status-display">
+                    <div class="current-mode">
+                        <span class="mode-label">AI Powered by:</span>
+                        <span class="mode-indicator gemini-active">🌟 Google Gemini AI</span>
+                    </div>
+                </div>
+                
+                <div class="status-indicator">
+                    <span class="status-dot active"></span>
+                    <span id="statusText">Gemini AI Ready - Ask me about artificial intelligence!</span>
+                </div>
+                
+                <div class="suggested-questions">
+                    <h4>Try asking:</h4>
+                    <div class="suggestions">
+                        <button class="suggestion-btn" onclick="sendSuggestion('What is artificial intelligence?')">
+                            What is AI?
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('How do you understand my questions?')">
+                            How do you work?
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Explain machine learning')">
+                            Machine Learning
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('What is computer vision?')">
+                            Computer Vision
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('Tell me about data science')">
+                            Data Science
+                        </button>
+                        <button class="suggestion-btn" onclick="sendSuggestion('How do neural networks work?')">
+                            Neural Networks
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="message ai-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="sender">MiniMind AI</span>
+                            <span class="timestamp"></span>
+                        </div>
+                        <div class="message-text">
+                            Hello! I'm MiniMind, powered by Google Gemini AI for the AI4GOOD initiative! 🌟🤖
+                            <br><br>
+                            I use advanced AI technology to help you learn about artificial intelligence through interactive conversations. You can:
+                            <br>
+                            • Ask questions about AI and machine learning
+                            <br>
+                            • Learn about neural networks and deep learning  
+                            <br>
+                            • Discover how modern AI systems work
+                            <br>
+                            • Explore programming and technology concepts
+                            <br><br>
+                            I provide detailed, educational responses powered by state-of-the-art AI. Try asking me anything! 🚀
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <input 
+                        type="text" 
+                        id="messageInput" 
+                        placeholder="Ask me about AI, machine learning, or how I work..." 
+                        maxlength="500"
+                    >
+                    <button id="sendButton" onclick="sendMessage()">
+                        <span class="send-icon">📤</span>
+                        Send
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span class="character-count">0/500</span>
+                    <span class="tip">💡 Tip: Ask specific questions for better responses!</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Explanation Panel -->
+        <div class="explanation-panel" id="explanationPanel">
+            <div class="explanation-header">
+                <h3>🧠 AI Decision Process</h3>
+                <button class="close-explanation" onclick="closeExplanation()">✕</button>
+            </div>
+            <div class="explanation-content" id="explanationContent">
+                <!-- AI explanation will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>AI is processing your message...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🎓 Created for AI4GOOD Educational Initiative | Learn AI by doing AI</p>
+            <div class="tech-stack">
+                <span>Built with:</span>
+                <span class="tech">Python Flask</span>
+                <span class="tech">Vanilla JS</span>
+                <span class="tech">Educational AI</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
