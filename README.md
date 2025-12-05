@@ -75,6 +75,33 @@ The MiniMind chatbot uses:
 - **Context Understanding**: AI adapts to your learning style and conversation flow
 - **Personalized Responses**: AI adjusts explanations based on detected confusion or follow-up questions
 
+## 🧠 AI Decision-Making Process
+
+### How the AI Makes Decisions
+The MiniMind AI uses a rule-based approach to process user input and generate responses. Here’s how it works:
+1. **Input Analysis**: The AI analyzes the user’s input for keywords, patterns, and context.
+2. **Pattern Matching**: It compares the input against predefined patterns to identify the topic.
+3. **Context Awareness**: The AI considers recent conversation history to provide relevant responses.
+4. **Response Generation**: Based on the matched pattern, the AI selects a response template and personalizes it.
+5. **Transparency**: Each response includes an explanation of how the AI arrived at its decision.
+
+### Models Used and Data Sources
+- **Models**: The AI is rule-based and does not rely on machine learning models. Instead, it uses:
+  - Predefined patterns for topic recognition
+  - Confidence scoring for response selection
+- **Data Sources**: The patterns and responses are manually curated to ensure educational value and accuracy.
+
+### Steps of Implementation and Challenges Encountered
+1. **Implementation Steps**:
+   - Designed the rule-based system with educational goals in mind.
+   - Developed a pattern-matching algorithm to recognize topics.
+   - Integrated context awareness to improve response relevance.
+   - Added transparency features to explain AI decisions.
+2. **Challenges**:
+   - Ensuring the AI provides accurate and educational responses.
+   - Balancing simplicity with functionality for beginner-friendly code.
+   - Handling ambiguous or incomplete user inputs gracefully.
+
 ## 🎓 Educational Value
 
 Perfect for teaching:
